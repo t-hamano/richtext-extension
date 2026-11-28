@@ -383,7 +383,7 @@ class Options {
 	public function maybe_upgrade() {
 		$version = get_option( self::VERSION_OPTION_NAME, '0' );
 
-		if ( version_compare( $version, RTEX_VERSION, '>=' ) ) {
+		if ( version_compare( $version, RICHTEXT_EXTENSION_VERSION, '>=' ) ) {
 			return;
 		}
 
@@ -391,7 +391,7 @@ class Options {
 			self::migrate_legacy_options();
 		}
 
-		update_option( self::VERSION_OPTION_NAME, RTEX_VERSION );
+		update_option( self::VERSION_OPTION_NAME, RICHTEXT_EXTENSION_VERSION );
 	}
 
 	/**
