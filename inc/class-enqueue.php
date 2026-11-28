@@ -28,32 +28,32 @@ class Enqueue {
 	 */
 	public function enqueue_block_assets() {
 		// It has no file, so there is no version to bust the cache for.
-		wp_register_style( RTEX_NAMESPACE, false ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
-		wp_enqueue_style( RTEX_NAMESPACE );
+		wp_register_style( RICHTEXT_EXTENSION_NAMESPACE, false ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+		wp_enqueue_style( RICHTEXT_EXTENSION_NAMESPACE );
 
-		wp_add_inline_style( RTEX_NAMESPACE, $this->get_inline_css() );
+		wp_add_inline_style( RICHTEXT_EXTENSION_NAMESPACE, $this->get_inline_css() );
 	}
 
 	/**
 	 * Enqueue block editor scripts
 	 */
 	public function enqueue_editor_scripts() {
-		$asset = include RTEX_PATH . '/build/index.asset.php';
+		$asset = include RICHTEXT_EXTENSION_PATH . '/build/index.asset.php';
 		wp_enqueue_script(
-			RTEX_NAMESPACE,
-			RTEX_URL . '/build/index.js',
+			RICHTEXT_EXTENSION_NAMESPACE,
+			RICHTEXT_EXTENSION_URL . '/build/index.js',
 			$asset['dependencies'],
 			$asset['version'],
 			array( 'in_footer' => false )
 		);
 
 		wp_add_inline_script(
-			RTEX_NAMESPACE,
+			RICHTEXT_EXTENSION_NAMESPACE,
 			sprintf( 'var rtexConf = %s;', wp_json_encode( $this->create_editor_config() ) ),
 			'before'
 		);
 
-		wp_set_script_translations( RTEX_NAMESPACE, RTEX_NAMESPACE );
+		wp_set_script_translations( RICHTEXT_EXTENSION_NAMESPACE, RICHTEXT_EXTENSION_NAMESPACE );
 	}
 
 	/**
@@ -64,25 +64,25 @@ class Enqueue {
 			return;
 		}
 
-		$asset = include RTEX_PATH . '/build/settings.asset.php';
+		$asset = include RICHTEXT_EXTENSION_PATH . '/build/settings.asset.php';
 
 		wp_enqueue_script(
-			RTEX_NAMESPACE . '-settings',
-			RTEX_URL . '/build/settings.js',
+			RICHTEXT_EXTENSION_NAMESPACE . '-settings',
+			RICHTEXT_EXTENSION_URL . '/build/settings.js',
 			$asset['dependencies'],
 			$asset['version'],
 			true
 		);
 
-		wp_set_script_translations( RTEX_NAMESPACE . '-settings', RTEX_NAMESPACE );
+		wp_set_script_translations( RICHTEXT_EXTENSION_NAMESPACE . '-settings', RICHTEXT_EXTENSION_NAMESPACE );
 
 		wp_enqueue_style(
-			RTEX_NAMESPACE . '-settings',
-			RTEX_URL . '/build/style-settings.css',
+			RICHTEXT_EXTENSION_NAMESPACE . '-settings',
+			RICHTEXT_EXTENSION_URL . '/build/style-settings.css',
 			array( 'wp-components', 'wp-theme' ),
 			$asset['version']
 		);
-		wp_style_add_data( RTEX_NAMESPACE . '-settings', 'rtl', 'replace' );
+		wp_style_add_data( RICHTEXT_EXTENSION_NAMESPACE . '-settings', 'rtl', 'replace' );
 
 		// Preload the settings so that the settings page can be rendered without waiting for the requests
 		$preload_data = array_reduce(

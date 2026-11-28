@@ -12,7 +12,7 @@ class Options_Test extends WP_UnitTestCase {
 	public function set_up() {
 		parent::set_up();
 		delete_option( Options::OPTION_NAME );
-		rtex_reset_settings_cache();
+		richtext_extension_reset_settings_cache();
 	}
 
 	/**

@@ -19,19 +19,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$rtex_data = get_file_data(
+$richtext_extension_data = get_file_data(
 	__FILE__,
 	array(
 		'Version' => 'Version',
 	)
 );
 
-define( 'RTEX_VERSION', $rtex_data['Version'] );
-define( 'RTEX_NAMESPACE', 'richtext-extension' );
-define( 'RTEX_PATH', untrailingslashit( plugin_dir_path( __FILE__ ) ) );
-define( 'RTEX_URL', untrailingslashit( plugin_dir_url( __FILE__ ) ) );
-define( 'RTEX_BASENAME', plugin_basename( __FILE__ ) );
+define( 'RICHTEXT_EXTENSION_VERSION', $richtext_extension_data['Version'] );
+define( 'RICHTEXT_EXTENSION_NAMESPACE', 'richtext-extension' );
+define( 'RICHTEXT_EXTENSION_PATH', untrailingslashit( plugin_dir_path( __FILE__ ) ) );
+define( 'RICHTEXT_EXTENSION_URL', untrailingslashit( plugin_dir_url( __FILE__ ) ) );
+define( 'RICHTEXT_EXTENSION_BASENAME', plugin_basename( __FILE__ ) );
 
-require_once RTEX_PATH . '/inc/class-main.php';
+require_once RICHTEXT_EXTENSION_PATH . '/inc/class-main.php';
 
 new richtext_extension\Main();

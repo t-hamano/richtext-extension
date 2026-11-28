@@ -13,7 +13,7 @@ class Main {
 	 */
 	public function __construct() {
 		// Add a Link to this plugin settings page in plugin list
-		add_filter( 'plugin_action_links_' . RTEX_BASENAME, array( $this, 'add_action_links' ) );
+		add_filter( 'plugin_action_links_' . RICHTEXT_EXTENSION_BASENAME, array( $this, 'add_action_links' ) );
 
 		// Load classes
 		$this->load_classes();
@@ -26,8 +26,8 @@ class Main {
 	 * Load classes
 	 */
 	private function load_classes() {
-		require_once RTEX_PATH . '/inc/class-enqueue.php';
-		require_once RTEX_PATH . '/inc/class-options.php';
+		require_once RICHTEXT_EXTENSION_PATH . '/inc/class-enqueue.php';
+		require_once RICHTEXT_EXTENSION_PATH . '/inc/class-options.php';
 	}
 
 	/**
