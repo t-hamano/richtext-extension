@@ -44,7 +44,7 @@
 		"@wordpress/icons": "^20.0.0",
 		"@wordpress/notices": "6.1.0",
 		"@wordpress/rich-text": "8.1.0",
-		"@wordpress/scripts": "^37.1.0",
+		"@wordpress/scripts": "^37.3.0",
 		"@wordpress/theme": "4.0.0",
 		"@wordpress/ui": "0.26.0",
 		"clsx": "2.1.1",
